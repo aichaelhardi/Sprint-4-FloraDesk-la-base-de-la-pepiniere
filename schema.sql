@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS floradesk;
+USE floradesk ;
+
+CREATE TABLE CATEGORIE(
+    ID   INT  PRIMARY KEY AUTO_INCREMENT ,
+    nom    VARCHAR(100)  NOT NULL  UNIQUE 
+);
+
+
+CREATE TABLE FOURNISSEUR(
+    ID   INT  PRIMARY KEY AUTO_INCREMENT ,
+    nom    VARCHAR(100)  NOT NULL  UNIQUE  ,
+    ville  VARCHAR(100)  NOT NULL  ,
+    phone  VARCHAR(20)   NOT NULL 
+);
+
+
+CREATE TABLE CLIENT(
+    ID   INT  PRIMARY KEY AUTO_INCREMENT ,
+    nom    VARCHAR(100)  NOT NULL  UNIQUE  ,
+    ville  VARCHAR(100)  NOT NULL  ,
+    phone  VARCHAR(20)   NOT NULL ,
+    email  VARCHAR(150)  NOT NULL  UNIQUE
+);
+
+
+CREATE TABLE PLANTE(
+    ID   INT  PRIMARY KEY AUTO_INCREMENT ,
+    nom    VARCHAR(100)  NOT NULL  UNIQUE  ,
+    prix_vente   DECIMAL(10,2) NOT NULL  ,
+    quantite_stock  INT  NOT NULL  ,
+    seuil_alerte   INT NOT NULL   ,
+    id_categorie INT NOT NULL ,
+    FOREIGN KEY (id_categorie)
+    REFERENCES CATEGORIE(ID)
+);

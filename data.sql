@@ -2,7 +2,7 @@
 USE floradesk;
 
 
--- INSERTION DES CATEGORIES (5)
+
 
 INSERT INTO CATEGORIE (nom) VALUES
 ('Plantes fleuries'),
@@ -13,7 +13,6 @@ INSERT INTO CATEGORIE (nom) VALUES
 
 
 
---  INSERTION DES FOURNISSEURS (4)
 
 INSERT INTO FOURNISSEUR (nom, ville, phone) VALUES
 ('Green Maroc', 'Casablanca', '0612345678'),
@@ -23,7 +22,7 @@ INSERT INTO FOURNISSEUR (nom, ville, phone) VALUES
 
 
 
--- INSERTION DES CLIENTS (8)
+
 
 
 INSERT INTO CLIENT (nom, ville, phone, email) VALUES
@@ -38,7 +37,7 @@ INSERT INTO CLIENT (nom, ville, phone, email) VALUES
 
 
 
---INSERTION DES PLANTES (15)
+
 
 
 INSERT INTO PLANTE
@@ -62,8 +61,7 @@ VALUES
 
 
 
---  FOURNISSEURS ET PLANTES
--- Prix d'achat de chaque fournisseur
+
 
 
 INSERT INTO FOURNISSEUR_PLANTE
@@ -90,7 +88,6 @@ VALUES
 
 
 
---  INSERTION DES COMMANDES (10)
 
 INSERT INTO COMMANDE (date_commande, statut, id_client)
 VALUES
@@ -107,7 +104,7 @@ VALUES
 
 
 
--- INSERTION DES LIGNES DE COMMANDES
+
 
 
 

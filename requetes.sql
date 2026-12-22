@@ -40,7 +40,7 @@ GROUP BY CATEGORIE.ID, CATEGORIE.nom;
 
 
 SELECT CATEGORIE.nom,
-SUM(PLANTE.prix_vente * PLANTE.quantite_stock) AS valeur_stock
+(SUM(PLANTE.prix_vente * PLANTE.quantite_stock), 0) AS valeur_stock
 FROM CATEGORIE
 LEFT JOIN PLANTE
 ON CATEGORIE.ID = PLANTE.id_categorie
@@ -171,15 +171,6 @@ WHERE FOURNISSEUR_PLANTE.prix_achat = (
 
 
 
-SELECT PLANTE.nom,
-PLANTE.prix_vente,
-MIN(FOURNISSEUR_PLANTE.prix_achat) AS prix_achat_minimum,
-PLANTE.prix_vente - MIN(FOURNISSEUR_PLANTE.prix_achat) AS marge
-FROM PLANTE
-LEFT JOIN FOURNISSEUR_PLANTE
-ON PLANTE.ID = FOURNISSEUR_PLANTE.id_plante
-GROUP BY PLANTE.ID, PLANTE.nom, PLANTE.prix_vente;
-
 
 
 
@@ -188,18 +179,6 @@ GROUP BY PLANTE.ID, PLANTE.nom, PLANTE.prix_vente;
 
 
 
-
-SELECT CLIENT.nom,
-SUM(LIGNE_COMMANDE.quantite * LIGNE_COMMANDE.prix_unitaire) AS total_depense
-FROM CLIENT
-INNER JOIN COMMANDE
-ON CLIENT.ID = COMMANDE.id_client
-INNER JOIN LIGNE_COMMANDE
-ON COMMANDE.ID = LIGNE_COMMANDE.id_commande
-WHERE COMMANDE.statut = 'livrée'
-GROUP BY CLIENT.ID, CLIENT.nom
-ORDER BY total_depense DESC
-LIMIT 1;
 
 
 
